@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OVA: Repaso General de Funciones – Tercero Básico</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 24px 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .progress-wrapper {
+      background: #e2e8f0;
+      height: 10px;
+      width: 100%;
+    }
+
+    .progress-bar {
+      background: var(--accent);
+      height: 100%;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .content {
+      padding: 28px 32px;
+    }
+
+    .start-screen, .result-screen {
+      text-align: center;
+      padding: 15px 10px;
+    }
+
+    .badge-info {
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 18px 0 24px;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .input-group {
+      max-width: 420px;
+      margin: 0 auto 22px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary-light);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: #0f766e;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 600;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topic-tag {
+      background: #f0fdfa;
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #be123c;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.95em;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: #eff6ff;
+    }
+
+    .option-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background: var(--success-bg);
+      border-left: 5px solid var(--success);
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      display: block;
+      background: var(--danger-bg);
+      border-left: 5px solid var(--danger);
+      color: #7f1d1d;
+    }
+
+    .quiz-footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 6px solid var(--primary-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 18px auto;
+    }
+
+    .score-circle span {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .score-circle small {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .review-list {
+      text-align: left;
+      margin-top: 24px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .review-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .review-item.ok {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .review-item.bad {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>REPASO DE FUNCIONES DE BÚSQUEDA</h1>
+      <p>Repaso Integral de Unidad &bull; Tecnología &bull; Tercero Básico</p>
+    </header>
+
+    <div class="progress-wrapper">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="content">
+      <!-- PANTALLA DE INICIO -->
+      <div id="startScreen" class="start-screen">
+        <h2 style="margin-bottom: 10px; color: #0f172a;">¡Bienvenida al Repaso de Unidad!</h2>
+        <p style="color: #475569; max-width: 620px; margin: 0 auto; line-height: 1.5;">
+          Evalúa tu dominio en todos los temas de la unidad: <strong>SI, SI.ERROR, Y, O, NO, BUSCAR, BUSCARV, BUSCARH e INDIRECTO</strong>. Lee con atención cada alternativa antes de seleccionar tu respuesta.
+        </p>
+
+        <div class="badge-info">
+          <span class="badge">SI / SI.ERROR</span>
+          <span class="badge">Y / O / NO</span>
+          <span class="badge">BUSCAR / BUSCARV / BUSCARH</span>
+          <span class="badge">INDIRECTO</span>
+        </div>
+
+        <div class="input-group">
+          <label for="studentName">Escribe tu Clave, Nombre y Apellido:</label>
+          <input type="text" id="studentName" placeholder="Ej. 12. Sofía Méndez" />
+        </div>
+
+        <button class="btn" id="startBtn" onclick="startQuiz()">Comenzar Repaso (25 Preguntas)</button>
+      </div>
+
+      <!-- PANTALLA DE PREGUNTAS -->
+      <div id="quizScreen" class="hidden">
+        <div class="quiz-header">
+          <span id="questionCounter">Pregunta 1 de 25</span>
+          <span class="topic-tag" id="topicTag">Tema</span>
+          <span id="scoreCounter">Aciertos: 0</span>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+        <div class="options-list" id="optionsList"></div>
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <div class="quiz-footer">
+          <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Siguiente Pregunta &rarr;</button>
+        </div>
+      </div>
+
+      <!-- PANTALLA DE RESULTADOS -->
+      <div id="resultScreen" class="result-screen hidden">
+        <h2 style="color: #0f172a; margin-bottom: 6px;">¡Repaso Completado!</h2>
+        <p id="studentResultLabel" style="font-weight: 600; color: var(--primary); font-size: 1.05rem;"></p>
+
+        <div class="score-circle">
+          <span id="finalScore">0/25</span>
+          <small id="finalPercent">0%</small>
+        </div>
+
+        <p id="performanceMsg" style="color: #334155; max-width: 560px; margin: 0 auto 20px; line-height: 1.5;"></p>
+
+        <button class="btn btn-secondary" onclick="restartQuiz()">Volver a Intentar</button>
+
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Tecnología &bull; Tercero Básico &bull; Repaso General de Funciones Lógicas y de Búsqueda
+  </footer>
+
+  <script>
+    const questions = [
+      // TEMA 1: Función SI y Función SI.ERROR
+      {
+        topic: "Función SI",
+        q: "¿Qué estructura lógica sigue correctamente la función <code>=SI(prueba_lógica; valor_si_verdadero; valor_si_falso)</code>?",
+        options: [
+          { text: "Evalúa una condición y devuelve un resultado si se cumple u otro si no se cumple.", correct: true },
+          { text: "Busca un código en una tabla y devuelve el precio correspondiente de la fila.", correct: false },
+          { text: "Une dos cadenas de texto diferentes dentro de una misma celda de resultado.", correct: false },
+          { text: "Cuenta cuántas celdas numéricas cumplen con dos criterios al mismo tiempo.", correct: false }
+        ],
+        explanation: "La función SI comprueba si una prueba lógica es verdadera o falsa y ejecuta una acción distinta para cada caso."
+      },
+      {
+        topic: "Función SI",
+        q: "Si la nota final de una estudiante está en <code>C4</code> y se aprueba con 60 puntos o más, ¿qué fórmula muestra <code>\"Aprobada\"</code> o <code>\"Reprobada\"</code>?",
+        options: [
+          { text: '=SI(C4>=60; "Aprobada"; "Reprobada")', correct: true },
+          { text: '=SI(C4>60; "Reprobada"; "Aprobada")', correct: false },
+          { text: '=SI(C4=60; "Aprobada"; "Reprobada")', correct: false },
+          { text: '=SI(C4<=60; "Aprobada"; "Reprobada")', correct: false }
+        ],
+        explanation: "El operador >= incluye el 60; si se cumple muestra el primer texto (verdadero) y si no, el segundo (falso)."
+      },
+      {
+        topic: "Función SI.ERROR",
+        q: "¿Para qué se utiliza la función <code>=SI.ERROR(valor; valor_si_error)</code> en una hoja de cálculo?",
+        options: [
+          { text: "Para interceptar errores como #N/D o #DIV/0! y mostrar un mensaje personalizado.", correct: true },
+          { text: "Para corregir automáticamente los errores ortográficos en los nombres de rangos.", correct: false },
+          { text: "Para bloquear las celdas que contienen fórmulas y evitar que sean editadas.", correct: false },
+          { text: "Para convertir cualquier resultado de texto en un número entero positivo.", correct: false }
+        ],
+        explanation: "SI.ERROR evalúa la fórmula principal; si funciona bien muestra su resultado y si falla muestra el texto alternativo."
+      },
+      {
+        topic: "Función SI.ERROR",
+        q: "¿Cuál de las siguientes fórmulas protege correctamente una división <code>A2/B2</code> cuando <code>B2</code> vale cero?",
+        options: [
+          { text: '=SI.ERROR(A2/B2; "Sin unidades")', correct: true },
+          { text: '=SI(A2/B2; "Sin unidades"; 0)', correct: false },
+          { text: '=SI.ERROR("Sin unidades"; A2/B2)', correct: false },
+          { text: '=NO(A2/B2; "Sin unidades")', correct: false }
+        ],
+        explanation: "Dividir entre cero genera #DIV/0!; al colocar A2/B2 como primer argumento de SI.ERROR se reemplaza por 'Sin unidades'."
+      },
+
+      // TEMA 2: Funciones Y, O, SI, SI.ERROR
+      {
+        topic: "Función Y",
+        q: "¿Cuándo devuelve <code>VERDADERO</code> la función lógica <code>=Y(condición1; condición2)</code>?",
+        options: [
+          { text: "Únicamente cuando todas las condiciones evaluadas se cumplen al mismo tiempo.", correct: true },
+          { text: "Cuando al menos una de las condiciones evaluadas resulta ser verdadera.", correct: false },
+          { text: "Cuando ninguna de las condiciones evaluadas se cumple dentro de la fila.", correct: false },
+          { text: "Únicamente cuando la primera condición es falsa y la segunda es verdadera.", correct: false }
+        ],
+        explanation: "La función Y es estricta: exige que todos sus argumentos lógicos sean verdaderos para devolver VERDADERO."
+      },
+      {
+        topic: "Función O",
+        q: "¿Qué resultado devuelve <code>=O(10>20; 5=5)</code> al evaluar ambas expresiones lógicas?",
+        options: [
+          { text: "VERDADERO, porque basta con que una de las dos condiciones sea correcta.", correct: true },
+          { text: "FALSO, porque la primera condición (10>20) no se cumple matemáticamente.", correct: false },
+          { text: "#VALOR!, porque no se pueden mezclar signos de mayor que con signos de igual.", correct: false },
+          { text: "#NOMBRE?, porque la función O requiere obligatoriamente tres condiciones.", correct: false }
+        ],
+        explanation: "La función O devuelve VERDADERO si al menos una de sus pruebas lógicas es verdadera (5=5 sí se cumple)."
+      },
+      {
+        topic: "SI + Y Anidados",
+        q: "Para recibir una beca, una alumna debe tener promedio mayor a 85 (<code>B2>85</code>) y cero reportes (<code>C2=0</code>). ¿Qué fórmula aplica ambos requisitos?",
+        options: [
+          { text: '=SI(Y(B2>85; C2=0); "Aplica"; "No aplica")', correct: true },
+          { text: '=SI(O(B2>85; C2=0); "Aplica"; "No aplica")', correct: false },
+          { text: '=Y(SI(B2>85; C2=0); "Aplica"; "No aplica")', correct: false },
+          { text: '=SI(NO(B2>85; C2=0); "Aplica"; "No aplica")', correct: false }
+        ],
+        explanation: "Como debe cumplir ambos requisitos simultáneamente, se anida la función Y dentro de la prueba lógica del SI."
+      },
+      {
+        topic: "SI + O Anidados",
+        q: "Un cliente recibe descuento si paga en efectivo (<code>D2=\"Efectivo\"</code>) o si su compra supera Q500 (<code>E2>500</code>). ¿Qué fórmula lo resuelve?",
+        options: [
+          { text: '=SI(O(D2="Efectivo"; E2>500); "Descuento"; "Normal")', correct: true },
+          { text: '=SI(Y(D2="Efectivo"; E2>500); "Descuento"; "Normal")', correct: false },
+          { text: '=O(SI(D2="Efectivo"; E2>500); "Descuento"; "Normal")', correct: false },
+          { text: '=SI(NO(D2="Efectivo"; E2>500); "Descuento"; "Normal")', correct: false }
+        ],
+        explanation: "Basta con cumplir una de las dos condiciones para obtener el beneficio, por lo que se utiliza O dentro de SI."
+      },
+
+      // TEMA 3: Función NO y Función BUSCAR
+      {
+        topic: "Función NO",
+        q: "¿Qué efecto produce la función lógica <code>=NO(valor_lógico)</code> sobre una condición evaluada?",
+        options: [
+          { text: "Invierte el resultado lógico: convierte VERDADERO en FALSO y viceversa.", correct: true },
+          { text: "Elimina todos los registros duplicados dentro de una columna seleccionada.", correct: false },
+          { text: "Impide que una celda muestre valores negativos al realizar una resta.", correct: false },
+          { text: "Busca un dato que no coincida con el encabezado de la primera columna.", correct: false }
+        ],
+        explanation: "La función NO niega el valor lógico de su argumento: si la prueba es verdadera, NO devuelve FALSO."
+      },
+      {
+        topic: "SI + NO Anidados",
+        q: "Si la celda <code>D2</code> indica el estado del inventario, ¿qué hace la fórmula <code>=SI(NO(D2=\"Agotado\"); \"Disponible\"; \"Pedir Proveedor\")</code>?",
+        options: [
+          { text: 'Muestra "Disponible" siempre que D2 tenga cualquier texto distinto a "Agotado".', correct: true },
+          { text: 'Muestra "Disponible" únicamente cuando D2 dice exactamente "Agotado".', correct: false },
+          { text: 'Muestra "Pedir Proveedor" cuando D2 contiene un número mayor que cero.', correct: false },
+          { text: "Genera un error #VALOR! porque NO no puede comparar cadenas de texto.", correct: false }
+        ],
+        explanation: 'NO(D2="Agotado") es verdadero cuando el producto no está agotado, mostrando entonces "Disponible".'
+      },
+      {
+        topic: "Función BUSCAR",
+        q: "¿Qué condición deben cumplir los datos del <code>vector_comparación</code> para que la función clásica <code>=BUSCAR(...)</code> funcione sin errores?",
+        options: [
+          { text: "Deben estar ordenados de forma ascendente (de menor a mayor o de A a Z).", correct: true },
+          { text: "Deben estar escritos exclusivamente en letras minúsculas y sin espacios.", correct: false },
+          { text: "Deben ubicarse obligatoriamente en la última columna de la derecha.", correct: false },
+          { text: "Deben estar protegidos con contraseña antes de escribir la fórmula.", correct: false }
+        ],
+        explanation: "A diferencia de BUSCARV con FALSO, la función BUSCAR exige que el rango donde busca esté ordenado ascendentemente."
+      },
+      {
+        topic: "Función BUSCAR",
+        q: "En <code>=BUSCAR(G3; A3:A12; D3:D12)</code>, si <code>G3</code> coincide con la quinta celda de <code>A3:A12</code>, ¿qué valor devuelve la fórmula?",
+        options: [
+          { text: "El contenido ubicado en la quinta celda del vector resultado D3:D12.", correct: true },
+          { text: "El número 5 indicando la posición exacta donde se encontró el código.", correct: false },
+          { text: "La suma acumulada de las primeras cinco celdas del rango D3:D12.", correct: false },
+          { text: "El texto ubicado en la primera celda de la fila 3 de la hoja activa.", correct: false }
+        ],
+        explanation: "BUSCAR trabaja con vectores paralelos: devuelve el elemento que ocupa exactamente la misma posición relativa."
+      },
+
+      // TEMA 4: BUSCARV y Función BUSCARH
+      {
+        topic: "Función BUSCARV",
+        q: "¿En qué dirección realiza la búsqueda la función <code>BUSCARV</code>?",
+        options: [
+          { text: "De arriba hacia abajo en la primera columna de la izquierda del rango.", correct: true },
+          { text: "De izquierda a derecha en la primera fila superior de encabezados.", correct: false },
+          { text: "De abajo hacia arriba empezando por la última fila de totales.", correct: false },
+          { text: "De derecha a izquierda tomando como guía la última columna del rango.", correct: false }
+        ],
+        explanation: "BUSCARV significa Búsqueda Vertical: recorre hacia abajo la primera columna del rango seleccionado."
+      },
+      {
+        topic: "Función BUSCARH",
+        q: "¿Cuándo debes utilizar <code>BUSCARH</code> en lugar de <code>BUSCARV</code>?",
+        options: [
+          { text: "Cuando los códigos o encabezados de búsqueda están organizados en una fila horizontal.", correct: true },
+          { text: "Cuando la base de datos contiene más de cien registros ordenados por código.", correct: false },
+          { text: "Cuando necesitas buscar un precio utilizando dos criterios al mismo tiempo.", correct: false },
+          { text: "Cuando los datos de origen se encuentran en otra pestaña del mismo libro.", correct: false }
+        ],
+        explanation: "BUSCARH (Búsqueda Horizontal) se usa en tablas acostadas donde los códigos están en la fila superior."
+      },
+      {
+        topic: "Índice en BUSCARV",
+        q: "En una tabla de biblioteca (<code>A2:E11</code>: <code>A:ID</code>, <code>B:Título</code>, <code>C:Autor</code>, <code>D:Género</code>, <code>E:Estado</code>), ¿qué fórmula devuelve el <code>Autor</code>?",
+        options: [
+          { text: "=BUSCARV(G2; A2:E11; 3; FALSO)", correct: true },
+          { text: "=BUSCARV(G2; A2:E11; 2; FALSO)", correct: false },
+          { text: "=BUSCARH(G2; A2:E11; 3; FALSO)", correct: false },
+          { text: "=BUSCARV(G2; B2:E11; 3; FALSO)", correct: false }
+        ],
+        explanation: "Contando desde A (columna 1), B es 2 y C (Autor) corresponde al indicador de columna 3."
+      },
+      {
+        topic: "Coincidencia en BUSCARV/H",
+        q: "¿Qué sucede si omites el cuarto argumento o escribes <code>VERDADERO</code> en <code>BUSCARV</code> cuando los códigos están desordenados?",
+        options: [
+          { text: "Puede devolver un dato equivocado porque asume una búsqueda aproximada.", correct: true },
+          { text: "Ordena automáticamente toda la tabla antes de mostrar el resultado final.", correct: false },
+          { text: "Muestra siempre el mensaje de error #N/D aunque el código sí exista.", correct: false },
+          { text: "Convierte el resultado en una lista desplegable con todas las coincidencias.", correct: false }
+        ],
+        explanation: "Sin FALSO (o 0), la función busca una coincidencia aproximada y falla si la tabla no está ordenada."
+      },
+      {
+        topic: "Función BUSCARH",
+        q: "En un menú horizontal (<code>B1:I5</code>), la fila 1 tiene los códigos de combo y la fila 5 tiene el precio. ¿Qué fórmula obtiene el precio del combo en <code>K2</code>?",
+        options: [
+          { text: "=BUSCARH(K2; B1:I5; 5; FALSO)", correct: true },
+          { text: "=BUSCARV(K2; B1:I5; 5; FALSO)", correct: false },
+          { text: "=BUSCARH(K2; B1:I5; 1; FALSO)", correct: false },
+          { text: "=BUSCAR(K2; B1:I5; 5; FALSO)", correct: false }
+        ],
+        explanation: "BUSCARH busca el código de K2 en la fila 1 de B1:I5 y extrae el dato de la fila 5."
+      },
+      {
+        topic: "Errores en Búsquedas",
+        q: "Si una celda con <code>BUSCARV</code> muestra el error <code>#REF!</code>, ¿qué debes corregir en tu fórmula?",
+        options: [
+          { text: "El indicador de columnas, porque es mayor al número de columnas del rango.", correct: true },
+          { text: "El código buscado, porque contiene letras mayúsculas y guiones medios.", correct: false },
+          { text: "El formato de moneda, porque la celda de destino está configurada como texto.", correct: false },
+          { text: "El argumento FALSO, cambiándolo por la palabra VERDADERO entre comillas.", correct: false }
+        ],
+        explanation: "#REF! ocurre cuando pides, por ejemplo, la columna 6 de una tabla que solo tiene 4 columnas."
+      },
+      {
+        topic: "Búsqueda + SI.ERROR",
+        q: "¿Cómo se anida correctamente <code>BUSCARV</code> dentro de <code>SI.ERROR</code> para mostrar <code>\"No existe\"</code> si el código no se encuentra?",
+        options: [
+          { text: '=SI.ERROR(BUSCARV(G2; A2:D11; 2; FALSO); "No existe")', correct: true },
+          { text: '=BUSCARV(SI.ERROR(G2; "No existe"); A2:D11; 2; FALSO)', correct: false },
+          { text: '=SI.ERROR("No existe"; BUSCARV(G2; A2:D11; 2; FALSO))', correct: false },
+          { text: '=BUSCARV(G2; A2:D11; 2; SI.ERROR(FALSO; "No existe"))', correct: false }
+        ],
+        explanation: "SI.ERROR envuelve toda la función BUSCARV como primer parámetro y deja el mensaje alternativo al final."
+      },
+
+      // TEMA 5: Función INDIRECTO y Rangos con Nombre
+      {
+        topic: "Función INDIRECTO",
+        q: "¿Cuál es la función principal de <code>=INDIRECTO(celda)</code> en una hoja de cálculo?",
+        options: [
+          { text: "Transformar un texto en una referencia válida hacia una celda o rango nombrado.", correct: true },
+          { text: "Calcular el promedio de una columna oculta sin incluir los valores en cero.", correct: false },
+          { text: "Ordenar los nombres de las hojas del libro en orden alfabético descendente.", correct: false },
+          { text: "Copiar el formato de bordes y colores de una tabla hacia otra hoja nueva.", correct: false }
+        ],
+        explanation: "INDIRECTO interpreta el texto dentro de una celda como una dirección de celda o nombre de intervalo real."
+      },
+      {
+        topic: "INDIRECTO con Rangos",
+        q: "Tienes dos rangos nombrados: <code>Frutas</code> y <code>Verduras</code>. Si en <code>D3</code> eliges <code>\"Frutas\"</code> y en <code>E3</code> escribes <code>=INDIRECTO(D3)</code>, ¿qué ocurre?",
+        options: [
+          { text: "Se despliegan automáticamente los elementos pertenecientes al rango Frutas.", correct: true },
+          { text: "Se muestra la cantidad total de palabras que contiene el rango Frutas.", correct: false },
+          { text: "Aparece el error #NOMBRE? porque INDIRECTO no acepta nombres de rangos.", correct: false },
+          { text: "Se borra el contenido original de la columna donde se creó el rango Frutas.", correct: false }
+        ],
+        explanation: "INDIRECTO lee el texto 'Frutas' en D3 y devuelve el contenido completo del rango nombrado Frutas."
+      },
+      {
+        topic: "INDIRECTO + BUSCARV",
+        q: "En la fórmula <code>=BUSCARV(H7; INDIRECTO(G7); 2; FALSO)</code>, ¿para qué sirve <code>INDIRECTO(G7)</code>?",
+        options: [
+          { text: "Para cambiar dinámicamente la tabla donde busca BUSCARV según la agencia en G7.", correct: true },
+          { text: "Para indicar que el producto buscado se encuentra en la segunda fila de G7.", correct: false },
+          { text: "Para verificar que el precio devuelto sea mayor que el stock disponible.", correct: false },
+          { text: "Para unir el nombre de la agencia con el nombre del producto en una celda.", correct: false }
+        ],
+        explanation: "Si G7 dice 'Norte', INDIRECTO(G7) hace que BUSCARV busque en la tabla Norte; si cambia a 'Sur', busca en Sur."
+      },
+      {
+        topic: "Errores en INDIRECTO",
+        q: "Si en <code>G7</code> dice <code>\"Norte\"</code> pero nunca creaste un rango con nombre llamado <code>Norte</code>, ¿qué error devuelve <code>=INDIRECTO(G7)</code>?",
+        options: [
+          { text: "#REF! (referencia no válida)", correct: true },
+          { text: "#DIV/0! (división entre cero)", correct: false },
+          { text: "#NUM! (error numérico)", correct: false },
+          { text: "#NULO! (intersección vacía)", correct: false }
+        ],
+        explanation: "Si el texto que recibe INDIRECTO no corresponde a ninguna celda ni rango nombrado existente, devuelve #REF!."
+      },
+      {
+        topic: "Reglas de Rangos Nombrados",
+        q: "¿Qué regla debes respetar al asignar un <strong>Rango con nombre</strong> para usarlo con <code>INDIRECTO</code>?",
+        options: [
+          { text: "No debe llevar espacios y debe escribirse idéntico al texto de la celda guía.", correct: true },
+          { text: "Debe comenzar siempre con un número entero seguido de un signo de dólar.", correct: false },
+          { text: "Debe abarcar únicamente una celda individual y nunca un grupo de filas.", correct: false },
+          { text: "Debe escribirse siempre en minúsculas aunque la celda guía esté en mayúsculas.", correct: false }
+        ],
+        explanation: "Los nombres de rango no permiten espacios (se usa guion bajo, ej. Corel_Draw) y deben coincidir con el texto buscado."
+      },
+      {
+        topic: "Validación + INDIRECTO",
+        q: "En Google Sheets, ¿cómo se configura una lista desplegable dependiente usando <code>=INDIRECTO(B8)</code>?",
+        options: [
+          { text: "Escribiendo =INDIRECTO(B8) en una celda auxiliar y vinculando la lista a ese rango.", correct: true },
+          { text: "Escribiendo =INDIRECTO(B8) directamente dentro de la regla de validación de datos.", correct: false },
+          { text: "Combinando la celda B8 con toda la columna de resultados antes de validar.", correct: false },
+          { text: "Aplicando formato condicional de color verde sobre las celdas de la lista.", correct: false }
+        ],
+        explanation: "Google Sheets no permite fórmulas directas dentro de la validación de datos, por lo que se usa una celda puente."
+      }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let studentName = "";
+    let userAnswers = [];
+    const letters = ["A", "B", "C", "D"];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const input = document.getElementById("studentName").value.trim();
+      studentName = input || "Estudiante de Tercero Básico";
+      currentIdx = 0;
+      score = 0;
+      userAnswers = [];
+
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIdx];
+      document.getElementById("questionCounter").textContent = `Pregunta ${currentIdx + 1} de ${questions.length}`;
+      document.getElementById("topicTag").textContent = item.topic;
+      document.getElementById("scoreCounter").textContent = `Aciertos: ${score}`;
+      document.getElementById("progressBar").style.width = `${((currentIdx) / questions.length) * 100}%`;
+
+      document.getElementById("questionText").innerHTML = `${currentIdx + 1}. ${item.q}`;
+
+      const feedback = document.getElementById("feedbackBox");
+      feedback.className = "feedback-box";
+      feedback.innerHTML = "";
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.disabled = true;
+      nextBtn.innerHTML = currentIdx === questions.length - 1 ? "Finalizar Repaso &check;" : "Siguiente Pregunta &rarr;";
+
+      const optionsContainer = document.getElementById("optionsList");
+      optionsContainer.innerHTML = "";
+
+      const shuffledOptions = shuffleArray(item.options);
+
+      shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+        btn.onclick = () => selectOption(btn, opt, shuffledOptions, item);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedBtn, chosenOpt, allShuffled, item) {
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (allShuffled[i].correct) {
+          b.classList.add("correct");
+        }
+      });
+
+      const feedback = document.getElementById("feedbackBox");
+      const correctText = allShuffled.find(o => o.correct).text;
+
+      if (chosenOpt.correct) {
+        score++;
+        document.getElementById("scoreCounter").textContent = `Aciertos: ${score}`;
+        feedback.classList.add("correct");
+        feedback.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        selectedBtn.classList.add("wrong");
+        feedback.classList.add("wrong");
+        feedback.innerHTML = `<strong>Incorrecto.</strong> ${item.explanation}`;
+      }
+
+      userAnswers.push({
+        number: currentIdx + 1,
+        question: item.q,
+        chosen: chosenOpt.text,
+        correctText: correctText,
+        isCorrect: chosenOpt.correct
+      });
+
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function nextQuestion() {
+      currentIdx++;
+      if (currentIdx < questions.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById("progressBar").style.width = "100%";
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      const percent = Math.round((score / questions.length) * 100);
+      document.getElementById("studentResultLabel").textContent = studentName;
+      document.getElementById("finalScore").textContent = `${score}/${questions.length}`;
+      document.getElementById("finalPercent").textContent = `${percent}%`;
+
+      let msg = "";
+      if (percent >= 85) {
+        msg = "¡Excelente dominio! Estás totalmente lista para tu evaluación de unidad.";
+      } else if (percent >= 65) {
+        msg = "¡Buen trabajo! Revisa los puntos en rojo abajo para reforzar las fórmulas que fallaste.";
+      } else {
+        msg = "Repasa las explicaciones de cada función y vuelve a intentar el OVA para asegurar tu nota.";
+      }
+      document.getElementById("performanceMsg").textContent = msg;
+
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "<h3 style='margin-bottom: 12px; color: #0f172a;'>Resumen de Respuestas:</h3>";
+
+      userAnswers.forEach(ans => {
+        const div = document.createElement("div");
+        div.className = `review-item ${ans.isCorrect ? "ok" : "bad"}`;
+        div.innerHTML = `
+          <div><strong>${ans.number}.</strong> ${ans.question}</div>
+          <div style="margin-top: 5px;">Tu respuesta: <strong>${ans.chosen}</strong> ${ans.isCorrect ? "✅" : "❌"}</div>
+          ${!ans.isCorrect ? `<div style="color: #15803d; margin-top: 3px;">Respuesta correcta: <strong>${ans.correctText}</strong></div>` : ""}
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+
+    function restartQuiz() {
+      document.getElementById("progressBar").style.width = "0%";
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
